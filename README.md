@@ -14,8 +14,8 @@ The npm wrapper uses the ignored project-local Node runtime when available. For 
 ## Build and verify
 
 ```sh
-SITE_URL=https://everettz.github.io/NordicNestAtBryce-website/ sh scripts/npm run build
-SITE_URL=https://everettz.github.io/NordicNestAtBryce-website/ sh scripts/npm run check:content
+SITE_URL=https://nordicnest.atbryce.com/ sh scripts/npm run build
+SITE_URL=https://nordicnest.atbryce.com/ sh scripts/npm run check:content
 sh scripts/npm run preview -- --port 4174
 ```
 
@@ -40,6 +40,10 @@ The optional instrumental soundtrack is shared from the Basecamp project and ren
 
 Repository: https://github.com/EverettZ/NordicNestAtBryce-website
 
-The GitHub Actions workflow builds and checks the site, then deploys `dist/` to GitHub Pages on pushes to main. Set Settings → Pages → Source to GitHub Actions. It reads the configured Pages URL for metadata. A custom domain can be added later through Pages settings; rerun the workflow after changing it. This project intentionally does not copy Basecamp’s CNAME, Search Console verification, analytics identifier, or Git history.
+Custom domain: https://nordicnest.atbryce.com/
+
+The custom hostname is attached to GitHub Pages. Squarespace DNS must contain a CNAME record with name `nordicnest` and value `everettz.github.io`. Enable HTTPS in GitHub Pages after its certificate is issued.
+
+The GitHub Actions workflow builds and checks the site, then deploys `dist/` to GitHub Pages on pushes to main. Set Settings → Pages → Source to GitHub Actions. It reads the configured Pages URL for metadata. The workflow reads the Pages custom domain for canonical and social metadata; rerun it after changing the domain. This project intentionally does not copy Basecamp’s CNAME, Search Console verification, analytics identifier, or Git history.
 
 No backend, booking API keys, database, or payment handling is needed. Live pricing, availability, reservations, and house rules remain on Airbnb.
