@@ -1,0 +1,10 @@
+{
+  "id": "lake",
+  "alt": "Aerial view of Lake Laura bordered by wooded hills in autumn",
+  "caption": "Lake Laura and a little room to breathe",
+  "position": "50% 50%",
+  "width": 1024,
+  "height": 384,
+  "src": "./images/lake-1024.webp",
+  "srcSet": "./images/lake-240.webp 240w, ./images/lake-480.webp 480w, ./images/lake-800.webp 800w, ./images/lake-1024.webp 1024w"
+}

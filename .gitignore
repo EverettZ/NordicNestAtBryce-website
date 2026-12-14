@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.tools/
+.cache/
+artifacts/
+.DS_Store
+photos/originals/
+.env
+.env.*
+!.env.example

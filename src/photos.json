@@ -1,0 +1,157 @@
+[
+  {
+    "id": "exterior",
+    "alt": "The Nordic Nest mountain home and fire pit among the trees at dusk",
+    "caption": "Welcome to The Nordic Nest",
+    "width": 720,
+    "height": 540,
+    "src": "./images/exterior-720.webp",
+    "srcSet": "./images/exterior-240.webp 240w, ./images/exterior-480.webp 480w, ./images/exterior-720.webp 720w",
+    "avifSrcSet": "./images/exterior-240.avif 240w, ./images/exterior-480.avif 480w, ./images/exterior-720.avif 720w"
+  },
+  {
+    "id": "hot-tub",
+    "alt": "Private hot tub beside the lower deck",
+    "caption": "A long soak after a day outside",
+    "width": 720,
+    "height": 960,
+    "src": "./images/hot-tub-720.webp",
+    "srcSet": "./images/hot-tub-240.webp 240w, ./images/hot-tub-480.webp 480w, ./images/hot-tub-720.webp 720w"
+  },
+  {
+    "id": "fire-pit",
+    "alt": "Front-yard fire pit with Adirondack chairs in front of The Nordic Nest",
+    "caption": "Gather around the fire",
+    "width": 720,
+    "height": 540,
+    "src": "./images/fire-pit-720.webp",
+    "srcSet": "./images/fire-pit-240.webp 240w, ./images/fire-pit-480.webp 480w, ./images/fire-pit-720.webp 720w"
+  },
+  {
+    "id": "living",
+    "alt": "Cathedral-ceiling living room with a floor-to-ceiling stone fireplace",
+    "caption": "A cozy place to come together",
+    "width": 720,
+    "height": 960,
+    "src": "./images/living-720.webp",
+    "srcSet": "./images/living-240.webp 240w, ./images/living-480.webp 480w, ./images/living-720.webp 720w"
+  },
+  {
+    "id": "deck",
+    "alt": "Outdoor deck off the kitchen with seating among the trees",
+    "caption": "Slow mornings on the deck",
+    "width": 720,
+    "height": 540,
+    "src": "./images/deck-720.webp",
+    "srcSet": "./images/deck-240.webp 240w, ./images/deck-480.webp 480w, ./images/deck-720.webp 720w"
+  },
+  {
+    "id": "kitchen",
+    "alt": "Chef’s kitchen at The Nordic Nest",
+    "caption": "Dinner together, at your own pace",
+    "width": 720,
+    "height": 540,
+    "src": "./images/kitchen-720.webp",
+    "srcSet": "./images/kitchen-240.webp 240w, ./images/kitchen-480.webp 480w, ./images/kitchen-720.webp 720w"
+  },
+  {
+    "id": "library",
+    "alt": "Library and music room at The Nordic Nest",
+    "caption": "Find your quiet corner",
+    "width": 1440,
+    "height": 1080,
+    "src": "./images/library-1200.webp",
+    "srcSet": "./images/library-240.webp 240w, ./images/library-480.webp 480w, ./images/library-800.webp 800w, ./images/library-1200.webp 1200w, ./images/library-1440.webp 1440w"
+  },
+  {
+    "id": "game-room",
+    "alt": "Lower-level game room with pool and arcade games",
+    "caption": "A little friendly competition",
+    "width": 720,
+    "height": 540,
+    "src": "./images/game-room-720.webp",
+    "srcSet": "./images/game-room-240.webp 240w, ./images/game-room-480.webp 480w, ./images/game-room-720.webp 720w"
+  },
+  {
+    "id": "theater",
+    "alt": "Dedicated movie theater with comfortable seating",
+    "caption": "It’s movie night at the Nest",
+    "width": 1440,
+    "height": 1080,
+    "src": "./images/theater-1200.webp",
+    "srcSet": "./images/theater-240.webp 240w, ./images/theater-480.webp 480w, ./images/theater-800.webp 800w, ./images/theater-1200.webp 1200w, ./images/theater-1440.webp 1440w"
+  },
+  {
+    "id": "bedroom-1",
+    "alt": "Main-level primary bedroom with a king bed",
+    "caption": "The primary suite · 1 king bed",
+    "width": 720,
+    "height": 540,
+    "src": "./images/bedroom-1-720.webp",
+    "srcSet": "./images/bedroom-1-240.webp 240w, ./images/bedroom-1-480.webp 480w, ./images/bedroom-1-720.webp 720w"
+  },
+  {
+    "id": "bedroom-2",
+    "alt": "Upstairs room with three single beds",
+    "caption": "The bunk room · 3 single beds",
+    "width": 720,
+    "height": 540,
+    "src": "./images/bedroom-2-720.webp",
+    "srcSet": "./images/bedroom-2-240.webp 240w, ./images/bedroom-2-480.webp 480w, ./images/bedroom-2-720.webp 720w"
+  },
+  {
+    "id": "bedroom-3",
+    "alt": "Upstairs queen bedroom",
+    "caption": "The upstairs retreat · 1 queen bed",
+    "width": 720,
+    "height": 960,
+    "src": "./images/bedroom-3-720.webp",
+    "srcSet": "./images/bedroom-3-240.webp 240w, ./images/bedroom-3-480.webp 480w, ./images/bedroom-3-720.webp 720w"
+  },
+  {
+    "id": "bedroom-4",
+    "alt": "Queen bedroom in the separate apartment",
+    "caption": "The apartment bedroom · 1 queen bed",
+    "width": 720,
+    "height": 960,
+    "src": "./images/bedroom-4-720.webp",
+    "srcSet": "./images/bedroom-4-240.webp 240w, ./images/bedroom-4-480.webp 480w, ./images/bedroom-4-720.webp 720w"
+  },
+  {
+    "id": "loft",
+    "alt": "Upstairs loft sleeping area overlooking the living room",
+    "caption": "A little extra room to settle in",
+    "width": 720,
+    "height": 960,
+    "src": "./images/loft-720.webp",
+    "srcSet": "./images/loft-240.webp 240w, ./images/loft-480.webp 480w, ./images/loft-720.webp 720w"
+  },
+  {
+    "id": "apartment",
+    "alt": "Living and sleeping space in the separate lower-level apartment",
+    "caption": "A place of your own, together",
+    "width": 720,
+    "height": 540,
+    "src": "./images/apartment-720.webp",
+    "srcSet": "./images/apartment-240.webp 240w, ./images/apartment-480.webp 480w, ./images/apartment-720.webp 720w"
+  },
+  {
+    "id": "games-detail",
+    "alt": "Another view of the lower-level game room",
+    "caption": "Who’s up for a rematch?",
+    "width": 1440,
+    "height": 361,
+    "src": "./images/games-detail-1200.webp",
+    "srcSet": "./images/games-detail-240.webp 240w, ./images/games-detail-480.webp 480w, ./images/games-detail-800.webp 800w, ./images/games-detail-1200.webp 1200w, ./images/games-detail-1440.webp 1440w"
+  },
+  {
+    "id": "lake",
+    "alt": "Aerial view of Lake Laura bordered by wooded hills in autumn",
+    "caption": "Lake Laura and a little room to breathe",
+    "position": "50% 50%",
+    "width": 1024,
+    "height": 384,
+    "src": "./images/lake-1024.webp",
+    "srcSet": "./images/lake-240.webp 240w, ./images/lake-480.webp 480w, ./images/lake-800.webp 800w, ./images/lake-1024.webp 1024w"
+  }
+]
