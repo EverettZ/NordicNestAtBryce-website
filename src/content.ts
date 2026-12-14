@@ -31,8 +31,8 @@ export const property = {
 
 export const links = { lakeLaura: 'https://bryceresort.com/summer/lake-laura' };
 export const familyStay = {
-  hero: 'Bring your favorite people. Four bedrooms, a separate apartment, your own theater, and a private hot tub — with room for up to 14.',
-  introduction: 'Welcome to The Nordic Nest: 4,100 square feet across three spacious levels in the Bryce Resort area of Basye, Virginia. Four bedrooms, 3.5 bathrooms, and room for up to 14 guests make it a place for big family gatherings, friends’ weekends, and a little mountain downtime.',
+  hero: 'Bring the grandparents. The cousins. Your favorite friends. A spacious mountain retreat with a private hot tub, movie theater, and room for up to 14.',
+  introduction: 'Some places make gathering feel easy. The Nordic Nest brings 4,100 square feet, three spacious levels, and a separate apartment together in one welcoming mountain home. Share the big moments, then find a quiet corner that feels like your own.',
   everyday: 'Gather beneath cathedral ceilings beside the stone fireplace, cook together in the stocked chef’s kitchen, or settle into the library with a good book. Downstairs, find pool, ping-pong, Skeeball, Ms. Pac-Man, and a dedicated theater. A separate apartment gives your group another living room and a quiet place to retreat.',
   bedrooms: 'A king suite, two queen bedrooms, and a three-twin room.\nPlus a loft and a library sleeper for your group of up to 14.',
 } as const;
@@ -48,16 +48,16 @@ export const patio = {
 } as const;
 export const navigation = [
   { label: 'The home', href: '#the-home' },
-  { label: 'Patio evenings', href: '#patio' },
-  { label: 'Lake days', href: '#lake-laura' },
-  { label: 'Adventure', href: '#adventure' },
-  { label: 'Explore nearby', href: '#explore' },
+  { label: 'At home', href: '#at-home' },
+  { label: 'Your stay', href: '#your-stay' },
+  { label: 'Photos', href: '#photos' },
+  { label: 'The area', href: '#explore' },
 ];
 export const comforts = [
-  { icon: 'coffee', title: 'Your morning, made', text: 'Three coffee areas, four coffee machines, and an espresso machine. Find your favorite cup and take it slow.' },
-  { icon: 'trees', title: 'A little room to breathe', text: 'A private hot tub, a deck with a BBQ and outdoor seating, a fire pit, and a level lawn for yard games.' },
-  { icon: 'games', title: 'One more game. One more movie.', text: 'Pool, ping-pong, Skeeball, Ms. Pac-Man, electronic darts, and retro Sega Genesis. Then settle into the dedicated theater.' },
-  { icon: 'home', title: 'Together, with room to spread out', text: 'Three levels, a separate apartment with its own entrance, a library with a piano, and a dining table that expands to seat 12.' },
+  { icon: 'coffee', title: 'A kitchen for gathering', text: 'A stocked chef’s kitchen, baking supplies, coffee bars, and a table that expands to seat 12.' },
+  { icon: 'trees', title: 'A little mountain ritual', text: 'Coffee on the deck. A soak in the hot tub. Stories around the front-yard fire pit.' },
+  { icon: 'games', title: 'Something for everyone', text: 'A game room for friendly rivalries, a dedicated theater for movie night, and a library with a piano.' },
+  { icon: 'home', title: 'Your own quiet corner', text: 'A main-level king suite with a jetted tub, two upstairs bedrooms, and a separate lower-level apartment.' },
 ] as const;
 export const bedrooms = [
   { id: 'bedroom-1', name: 'The primary suite', bed: '1 king bed', note: 'Main level · Ensuite with jetted tub' },
@@ -67,9 +67,9 @@ export const bedrooms = [
 ];
 
 export const activities = [
-  { id: 'ski', icon: 'snow', season: 'WINTER DAYS', title: 'Find your mountain legs.', text: 'Ski and snowboard at Bryce Resort, whether you’re finding your first turns or heading back for another run. Then come home to a cozy evening.', linkLabel: 'Skiing at Bryce', url: 'https://bryceresort.com/winter/ski-and-snowboard' },
-  { id: 'bike', icon: 'bike', season: 'TRAIL SEASON', title: 'A few more laps. Always.', text: 'Head to Bryce Bike Park for lift-served downhill trails and a day of finding your flow. Explore rentals and lessons through the resort.', linkLabel: 'Explore the bike park', url: 'https://bryceresort.com/summer/bike-park' },
-  { id: 'golf', icon: 'golf', season: 'FAIRWAY MORNINGS', title: 'Take the scenic round.', text: 'Tree-lined fairways, mountain scenery, and 18 holes at Bryce. Make a tee time, take your time, and enjoy a different kind of green.', linkLabel: 'Golf at Bryce', url: 'https://bryceresort.com/summer/golf-course' },
+  { id: 'ski', icon: 'snow', season: 'WINTER DAYS', title: 'Days on the slopes.', text: 'Ski and snowboard at Bryce Resort, whether you’re finding your first turns or heading back for another run. Then come home to a cozy evening.', linkLabel: 'Skiing at Bryce', url: 'https://bryceresort.com/winter/ski-and-snowboard' },
+  { id: 'bike', icon: 'bike', season: 'TRAIL SEASON', title: 'A day on two wheels.', text: 'Head to Bryce Bike Park for lift-served downhill trails and a day of finding your flow. Explore rentals and lessons through the resort.', linkLabel: 'Explore the bike park', url: 'https://bryceresort.com/summer/bike-park' },
+  { id: 'golf', icon: 'golf', season: 'FAIRWAY MORNINGS', title: 'A round in the mountains.', text: 'Tree-lined fairways, mountain scenery, and 18 holes at Bryce. Make a tee time, take your time, and enjoy a different kind of green.', linkLabel: 'Golf at Bryce', url: 'https://bryceresort.com/summer/golf-course' },
 ] as const;
 
 export const recommendations = [
@@ -92,9 +92,9 @@ export const faqs = [
   { question: 'What about Wi-Fi, laundry, and security cameras?', answer: 'The home has Wi-Fi, a dedicated workspace, air conditioning, and a washer and dryer. The listing discloses exterior Ring cameras at the front door, garage door, and lower-level apartment entry. See Airbnb for the complete amenities, safety information, and house rules.' },
 ];
 export const soundtrack = {
-  autoplay: true,
+  autoplay: false,
   title: 'Twilight at the Nest',
-  description: 'A quiet lakeside soundtrack',
+  description: 'A little mountain ambience',
   src: './audio/twilight-at-the-nest.mp3',
   credit: 'Original instrumental generated with ElevenLabs Music v2; shared from the Basecamp site',
 } as const;

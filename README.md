@@ -1,6 +1,6 @@
 # The Nordic Nest at Bryce
 
-A React + TypeScript listing website for The Nordic Nest in Basye, Virginia. Adapted directly from the neighboring Basecamp project, with the same design, responsive layouts, animated landscapes, accessible gallery, and optional soundtrack. Booking buttons open [The Nordic Nest on Airbnb](https://www.airbnb.com/rooms/1680455604549877304).
+A React + TypeScript listing website for The Nordic Nest in Basye, Virginia. A distinct lodge-inspired design uses charcoal, burgundy, warm stone tones, a custom monogram, clean sans-serif typography, and property photography. Content focuses on multigenerational gatherings, the theater and game room, outdoor amenities, and the separate apartment. The responsive site includes an accessible gallery and an optional soundtrack. Booking buttons open [The Nordic Nest on Airbnb](https://www.airbnb.com/rooms/1680455604549877304).
 
 ## Local development
 
@@ -25,7 +25,7 @@ The build type-checks the project, bundles static assets, prerenders the full pa
 
 - `src/content.ts`: property facts, bedrooms, amenities, FAQs, and destination links.
 - `src/App.tsx`: page layout and gallery.
-- `src/styles.css`, `src/whimsical.css`, `src/atmosphere.css`: original Basecamp design and motion.
+- `src/styles.css`: Nordic Nest’s independent visual design and responsive layouts.
 - `photos/source-map.json`: selected Airbnb originals and their captions.
 - `photos/lake.json`: shared Lake Laura landscape metadata.
 - `src/photos.json`: generated responsive photo manifest.
@@ -34,7 +34,7 @@ Property information and 16 selected photo entries were checked against the owne
 
 The supplied listing photographs are mostly 720 pixels wide or smaller. Responsive variants preserve their resolution without enlargement. Original local files are ignored under `photos/originals/`; optimized published images are committed under `public/images/`. To regenerate, restore matching original files and run `sh scripts/npm run photos`. Retain image usage rights with the property owner.
 
-The optional instrumental soundtrack is shared from the Basecamp project and renamed for this site; it is not newly generated. Fonts are self-hosted with their licenses under `public/licenses/`. Analytics remains disconnected unless this repository’s own GA_MEASUREMENT_ID variable is configured; visitors must opt in before measurement loads.
+The optional instrumental soundtrack is shared from the Basecamp project and renamed for this site; it is not newly generated. It appears in the footer and plays only after a visitor chooses to start it. Fonts are self-hosted with their licenses under `public/licenses/`. Analytics remains disconnected unless this repository’s own GA_MEASUREMENT_ID variable is configured; visitors must opt in before measurement loads.
 
 ## Deployment
 
@@ -42,7 +42,7 @@ Repository: https://github.com/EverettZ/NordicNestAtBryce-website
 
 Custom domain: https://nordicnest.atbryce.com/
 
-The custom hostname is attached to GitHub Pages. Squarespace DNS must contain a CNAME record with name `nordicnest` and value `everettz.github.io`. Enable HTTPS in GitHub Pages after its certificate is issued.
+The custom hostname is attached to this repository’s GitHub Pages deployment. Squarespace DNS has a separate CNAME record with name `nordicnest` and value `everettz.github.io`. Its certificate is approved and HTTPS is enforced. Basecamp uses its own repository and `basecamp` DNS record; deploying this project does not update Basecamp.
 
 The GitHub Actions workflow builds and checks the site, then deploys `dist/` to GitHub Pages on pushes to main. Set Settings → Pages → Source to GitHub Actions. It reads the configured Pages URL for metadata. The workflow reads the Pages custom domain for canonical and social metadata; rerun it after changing the domain. This project intentionally does not copy Basecamp’s CNAME, Search Console verification, analytics identifier, or Git history.
 

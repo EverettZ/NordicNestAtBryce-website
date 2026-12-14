@@ -1,29 +1,26 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { BedDouble, ChevronDown, ChevronLeft, ChevronRight, Coffee, Gamepad2, House, MapPin, Menu, Trees, Waves, X } from 'lucide-react';
+import { BedDouble, ChevronDown, ChevronLeft, ChevronRight, Coffee, Film, Flame, Gamepad2, House, MapPin, Menu, PlugZap, Trees, Waves, X } from 'lucide-react';
 import { AnalyticsPrivacy, trackBookingClick } from './Analytics';
 import { Soundtrack } from './Soundtrack';
-import { ActivityScene, AdventureLandscape, LakeDoodle, MotionToggle, WhimsyFrame } from './Whimsy';
 import { activities, bedrooms, comforts, familyStay, faqs, links, navigation, patio, photos, property, recommendations, type Photo } from './content';
 
-const icons = { coffee: Coffee, trees: Trees, games: Gamepad2, home: House };
-
-function MountainMark({ className = '' }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 76 48" fill="none" aria-hidden="true"><path d="m4 39 25-33 16 22 10-13 17 24H4Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/><path d="m20 18 9 5 6-9M8 46h60" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>;
+function NestMark() {
+  return <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10 36V12l28 24V12M16 36V18m16 12V12" stroke="currentColor" strokeWidth="1.5"/><path d="M5 42h38M5 6h38" stroke="currentColor" strokeWidth="1"/></svg>;
 }
-
+function Brand() {
+  return <a className="brand" href="#top" aria-label="The Nordic Nest, home"><NestMark /><span><span className="brand-name">THE NORDIC NEST</span><span className="brand-subtitle">A MOUNTAIN HOME AT BRYCE</span></span></a>;
+}
 function BookingLink({ className = '', children = 'Check availability on Airbnb', placement }: { className?: string; children?: ReactNode; placement: 'header' | 'hero' | 'closing' | 'mobile' }) {
   return <a className={`button ${className}`} href={property.bookingUrl} onClick={() => trackBookingClick(placement)} data-booking-placement={placement} target="_blank" rel="noopener noreferrer">{children}<span className="sr-only"> (opens in a new tab)</span></a>;
 }
-
 function ExternalLink({ href, children, className = '' }: { href: string; children: ReactNode; className?: string }) {
   return <a href={href} className={`text-link ${className}`} target="_blank" rel="noopener noreferrer">{children}<span className="sr-only"> (opens in a new tab)</span></a>;
 }
-
-function PropertyImage({ id, className = '', priority = false, sizes = '(max-width: 700px) 100vw, 50vw', decorative = false, parallax }: { id: string; className?: string; priority?: boolean; sizes?: string; decorative?: boolean; parallax?: number }) {
+function PropertyImage({ id, className = '', priority = false, sizes = '(max-width: 760px) 100vw, 50vw' }: { id: string; className?: string; priority?: boolean; sizes?: string }) {
   const photo = photos.find(item => item.id === id);
-  if (!photo) return <div className={`photo-pending ${className}`}><MountainMark /><span>Original photography coming soon</span></div>;
-  const image = <img data-parallax={parallax} className={photo.avifSrcSet ? undefined : className} src={photo.src} srcSet={photo.srcSet} sizes={sizes} width={photo.width} height={photo.height} alt={decorative ? '' : photo.alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" style={{ objectPosition: photo.position }} />;
-  return photo.avifSrcSet ? <picture className={className}><source type="image/avif" srcSet={photo.avifSrcSet} sizes={sizes} />{image}</picture> : image;
+  if (!photo) return null;
+  const img = <img src={photo.src} srcSet={photo.srcSet} sizes={sizes} width={photo.width} height={photo.height} alt={photo.alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" style={{ objectPosition: photo.position }} />;
+  return <picture className={className}>{photo.avifSrcSet && <source type="image/avif" srcSet={photo.avifSrcSet} sizes={sizes} />}{img}</picture>;
 }
 
 function Gallery({ initialIndex, onClose }: { initialIndex: number; onClose: () => void }) {
@@ -70,7 +67,6 @@ export default function App() {
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
-
   useEffect(() => {
     if (!menuOpen) return;
     const close = (event: KeyboardEvent) => { if (event.key === 'Escape') { setMenuOpen(false); menuButton.current?.focus(); } };
@@ -79,65 +75,73 @@ export default function App() {
     document.addEventListener('pointerdown', outside);
     return () => { document.removeEventListener('keydown', close); document.removeEventListener('pointerdown', outside); };
   }, [menuOpen]);
-
-  const openPhoto = (id: string) => { const index = photos.findIndex(photo => photo.id === id); if (index >= 0) setGalleryIndex(index); };
-
-  return <WhimsyFrame>
+  const openPhoto = (id: string) => { const i = photos.findIndex(photo => photo.id === id); if (i >= 0) setGalleryIndex(i); };
+  const photoButton = (id: string, label: string, className = '') => <button className={`photo-button ${className}`} onClick={() => openPhoto(id)} aria-label={`View ${label} in the photo gallery`}><PropertyImage id={id} /><span className="photo-label">{label}<span aria-hidden="true">+</span></span></button>;
+  const comfortIcons = { coffee: Coffee, trees: Trees, games: Gamepad2, home: House };
+  return <div className="nordic-site">
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header">
-      <a className="brand" href="#top" aria-label="The Nordic Nest, home"><MountainMark /><span><span className="brand-name">NORDIC NEST</span>{' '}<span className="brand-subtitle">AT BRYCE</span></span></a>
-      <MotionToggle />
+      <Brand />
       <button ref={menuButton} className="menu-toggle icon-button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-      <nav ref={navRef} id="main-navigation" className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">{navigation.map(item => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}<BookingLink placement="header" className="header-booking">Plan your stay</BookingLink></nav>
+      <nav ref={navRef} id="main-navigation" className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
+        {navigation.map(item => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
+        <BookingLink placement="header" className="button-small">Plan your stay</BookingLink>
+      </nav>
     </header>
-
     <main id="main">
       <section id="top" className="hero" aria-labelledby="hero-title">
-        <div className="hero-content"><p className="eyebrow"><MapPin size={14} /> BASYE, VIRGINIA · SHENANDOAH VALLEY</p><p className="hero-property-name">The Nordic Nest</p><h1 id="hero-title">Slow mornings.<br /><em>Mountain adventures.</em></h1><p className="hero-description">{familyStay.hero}</p><BookingLink placement="hero" className="button-light" /><p className="hero-booking-note">Your next getaway starts here.</p><Soundtrack /></div>
-        <div className="hero-postcard"><div className="postcard-photo"><PropertyImage id="exterior" className="hero-image" priority parallax={14} sizes="(max-width: 700px) 90vw, 42vw" /></div><span className="postcard-caption">The Nordic Nest · Basye, Virginia</span><span className="postcard-stamp" aria-hidden="true"><MountainMark /></span></div>
-        <AdventureLandscape />
-        <a className="hero-scroll" href="#the-home">SETTLE IN <ChevronDown size={18} /></a><span className="hero-side-note">A LITTLE CLOSER TO WHAT MATTERS</span>
+        <div className="hero-copy">
+          <p className="eyebrow"><MapPin size={14} aria-hidden="true" /> BASYE, VIRGINIA · BRYCE RESORT AREA</p>
+          <h1 id="hero-title">A mountain home.<br />For your <em>whole circle.</em></h1>
+          <p className="hero-description">{familyStay.hero}</p>
+          <div className="hero-actions"><BookingLink placement="hero" /><a href="#the-home" className="text-link">Explore the Nest</a></div>
+          <p className="hero-note">4,100 sq ft of together time. A little space of your own.</p>
+        </div>
+        <div className="hero-photos">
+          <div className="hero-main-photo"><PropertyImage id="exterior" priority sizes="(max-width: 760px) 100vw, 48vw" /><span className="hero-photo-tag"><NestMark />WELCOME TO THE NEST</span></div>
+          <div className="hero-detail-photo"><PropertyImage id="library" sizes="(max-width: 760px) 42vw, 20vw" /><span>Find your quiet corner.</span></div>
+        </div>
+        <div className="hero-bottom"><span>GATHER WELL. REST DEEPLY.</span><a href="#the-home" aria-label="Discover the home"><ChevronDown size={20} /></a><span>SHENANDOAH MOUNTAINS, VIRGINIA</span></div>
       </section>
-
-      <div className="facts-bar"><p>Your people. Your mountain nest.<br /><span>Room to gather. Space to unwind.</span></p><dl>{property.facts.map(fact => <div key={fact.label}><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}</dl></div>
+      <div className="facts-bar" aria-label="Property at a glance"><p>Your whole home,<br /><strong>all together.</strong></p><dl>{property.facts.map(fact => <div key={fact.label}><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}</dl><span className="facts-detail">Three levels.<br />A separate apartment.<br />One memorable stay.</span></div>
 
       <section id="the-home" className="section home-section" aria-labelledby="home-title">
-        <div className="home-intro"><div><p className="eyebrow">YOUR HOME IN THE MOUNTAINS</p><h2 id="home-title">Unpack. Exhale.<br /><em>You’re at the Nest.</em></h2></div><div className="home-intro-copy"><p>{familyStay.introduction}</p><p>{familyStay.everyday}</p></div></div>
-        <div className="home-photos"><button className="photo-button home-photo-large" onClick={() => openPhoto('living')} aria-label="The best days end right here. Open living room photo in gallery"><PropertyImage id="living" parallax={16} /><span className="photo-caption">The best days end right here.</span></button><div className="home-photo-secondary"><button className="photo-button" onClick={() => openPhoto('deck')} aria-label="Open deck photo in gallery"><PropertyImage id="deck" parallax={10} sizes="(max-width: 700px) 100vw, 35vw" /></button><div className="photo-aside"><span className="little-line" /><p>Fresh air.<br />A full cup.<br /><em>No rush.</em></p></div></div></div>
-        <div className="comfort-grid">{comforts.map(item => { const Icon = icons[item.icon]; return <div className="comfort" key={item.title}><Icon aria-hidden="true" strokeWidth={1.3} /><h3>{item.title}</h3><p>{item.text}</p></div>; })}</div>
-        <div className="home-extras"><span><Trees size={17} /> Wooded mountain setting</span><span>Wi-Fi & workspace</span><span>{property.parking}</span><span>Washer & dryer</span><span>Air conditioning</span></div>
-        <p className="fireplace-note">{property.fireplaceNote}</p>
-        <section id="patio" className="patio-section" aria-labelledby="patio-title">
-          <p className="eyebrow">{patio.status}</p>
-          <h3 id="patio-title">{patio.title}</h3>
-          <p className="patio-intro">{patio.description}</p>
-          <div className="patio-amenities">{patio.amenities.map(item => <article key={item.id}>
-            <button className="photo-button" onClick={() => openPhoto(item.id)} aria-label={`Open ${item.name.toLowerCase()} photo in gallery`}><PropertyImage id={item.id} sizes="(max-width: 700px) 100vw, 30vw" /></button>
-            <h4>{item.name}</h4><p>{item.text}</p>
-          </article>)}</div>
-        </section>
+        <div className="section-intro"><p className="eyebrow">THE ART OF COMING TOGETHER</p><div><h2 id="home-title">Room for everyone.<br /><em>Time for each other.</em></h2><p>{familyStay.introduction}</p></div></div>
+        <div className="living-story">
+          {photoButton('living', 'The fireside living room', 'living-photo')}
+          <div className="living-copy"><Flame size={30} strokeWidth={1.2} aria-hidden="true" /><p className="eyebrow">AT THE HEART OF THE HOUSE</p><h3>Come in.<br />Make yourself at home.</h3><p>Cathedral ceilings. A floor-to-ceiling stone fireplace. Sofas made for the conversations that carry on long after dinner. This is where your people come together.</p><div className="home-detail"><Coffee size={22} aria-hidden="true" /><p>Three coffee areas, an espresso machine, and every reason to linger over the first cup.</p></div>{photoButton('kitchen', 'The chef’s kitchen', 'kitchen-photo')}<p className="small-copy">A stocked kitchen and a dining table that expands to seat 12.</p></div>
+        </div>
+        <div className="comfort-grid">{comforts.map(item => { const Icon = comfortIcons[item.icon]; return <article key={item.title}><Icon strokeWidth={1.3} aria-hidden="true" /><h3>{item.title}</h3><p>{item.text}</p></article>; })}</div>
+        <div className="home-extras"><span><PlugZap size={18} aria-hidden="true" />Garage & EV charging</span><span>Wi-Fi & workspace</span><span>Washer & dryer</span><span>Air conditioning</span><span>Pet-friendly stays</span></div>
       </section>
 
-      <section className="gallery-section section" aria-labelledby="photos-title"><div className="section-heading"><div><p className="eyebrow">COME ON IN</p><h2 id="photos-title">Picture yourself <em>here.</em></h2></div>{photos.length > 0 && <button className="button button-outline" onClick={() => setGalleryIndex(0)}>View all {photos.length} photos</button>}</div><div className="photo-mosaic">{['kitchen', 'library', 'game-room', 'theater'].map((id, index) => <button className={`photo-button mosaic-${index}`} key={id} onClick={() => openPhoto(id)} aria-label={`Open ${photos.find(photo => photo.id === id)?.caption ?? id} photo in gallery`}><PropertyImage id={id} sizes="(max-width: 700px) 50vw, 30vw" /><span className="photo-caption">{photos.find(photo => photo.id === id)?.caption}</span></button>)}</div></section>
+      <section id="at-home" className="evenings-section" aria-labelledby="evenings-title">
+        <div className="section evening-inner"><div className="section-intro"><p className="eyebrow">THE BEST PLANS ARE ALREADY HERE</p><div><h2 id="evenings-title">Stay in.<br /><em>Make a night of it.</em></h2><p>There’s a whole evening downstairs. A little friendly competition, a favorite film, and no need to decide who’s driving home.</p></div></div>
+          <div className="evening-grid"><article>{photoButton('game-room', 'The game room')}<div className="feature-copy"><Gamepad2 size={22} aria-hidden="true" /><div><h3>One more game?</h3><p>Pool, ping-pong, Skeeball, Ms. Pac-Man, electronic darts, and a retro Sega Genesis. Something for every generation.</p></div></div></article><article>{photoButton('theater', 'Your private movie theater')}<div className="feature-copy"><Film size={22} aria-hidden="true" /><div><h3>Dim the lights. Pass the popcorn.</h3><p>A separate, dedicated theater room with comfortable seating. Dark, moody, and made for movie night.</p></div></div></article></div>
+        </div>
+      </section>
 
-      <section className="bedrooms-section section" aria-labelledby="bedrooms-title"><div className="section-heading"><div><p className="eyebrow">A GOOD NIGHT, A SLOW MORNING</p><h2 id="bedrooms-title">Find your <em>resting place.</em></h2></div><p>{familyStay.bedrooms.split('\n').map((line, index) => <span key={line}>{index > 0 && <br />}{line}</span>)}</p></div><div className="bedroom-grid">{bedrooms.map(room => <article className="bedroom" key={room.id}><button className="photo-button" onClick={() => openPhoto(room.id)} aria-label={`View ${room.name} photo`}><PropertyImage id={room.id} sizes="(max-width: 700px) 85vw, 25vw" /></button><h3>{room.name}</h3><p><BedDouble size={16} aria-hidden="true" />{room.bed}</p><p className="bedroom-note">{room.note}</p></article>)}</div><p className="fireplace-note">The upstairs loft adds a double and single bed, and the library has a queen sleeper sofa. Review the full sleeping arrangements on Airbnb to find the right fit for your group.</p></section>
+      <section id="patio" className="section outdoor-section" aria-labelledby="outdoor-title"><div className="outdoor-heading"><p className="eyebrow">OUTSIDE, AT YOUR OWN PACE</p><h2 id="outdoor-title">A soak. A seat.<br /><em>A sky full of stars.</em></h2><p>{patio.description}</p></div><div className="outdoor-grid">{patio.amenities.map(item => <article key={item.id}>{photoButton(item.id, item.name)}<h3>{item.name}</h3><p>{item.text}</p></article>)}</div></section>
 
-      <section id="lake-laura" className="lake-section" aria-labelledby="lake-title"><div className="lake-photo"><LakeDoodle /><PropertyImage id="lake" sizes="(max-width: 1600px) 100vw, 1600px" /><span className="lake-photo-label"><Waves size={17} aria-hidden="true" /> LAKE LAURA, CLOSE TO HOME</span></div><div className="lake-content"><div className="lake-summary"><p className="eyebrow">LESS SCREEN TIME. MORE SHORE TIME.</p><h2 id="lake-title">Take the<br /><em>long way around.</em></h2><p>Lake Laura is one of our favorite reasons to be here. A quiet walk through the trees. An afternoon on the water. The kind of day that doesn’t need much of a plan.</p></div><div className="lake-details"><div className="lake-loop"><span className="lake-loop-number">2.5<span>miles</span></span><div><h3>A loop worth slowing down for.</h3><p>Follow the approximately 2.5-mile trail around the lake for wooded stretches, water views, and a little breathing room.</p></div></div><p className="lake-small">The trail is easy to moderate with natural, uneven terrain. Swimming, beach access, and paddle rentals are seasonal resort offerings, with separate fees and access rules.</p><ExternalLink href={links.lakeLaura}>Explore Lake Laura</ExternalLink></div></div></section>
+      <section id="your-stay" className="stay-section" aria-labelledby="bedrooms-title"><div className="section"><div className="section-intro"><p className="eyebrow">TOGETHER, WITH A LITTLE ROOM OF YOUR OWN</p><div><h2 id="bedrooms-title">Find your<br /><em>place to unwind.</em></h2><p>{familyStay.bedrooms.split('\n').map((line, i) => <span key={line}>{i > 0 && <br />}{line}</span>)}</p></div></div><div className="bedroom-grid">{bedrooms.map(room => <article key={room.id}>{photoButton(room.id, room.name)}<h3>{room.name}</h3><p className="bed-info"><BedDouble size={17} aria-hidden="true" />{room.bed}</p><p className="small-copy">{room.note}</p></article>)}</div><p className="sleeping-note">The upstairs loft adds a double and single bed; the library has a queen sleeper sofa. Review the full sleeping arrangements on Airbnb to find the right fit for your group of up to 14 guests.</p>
+        <div className="apartment-story">{photoButton('apartment', 'The separate apartment')}<div><p className="eyebrow">A LITTLE MORE INDEPENDENCE</p><h3>A whole extra<br />place to settle in.</h3><p>The lower-level apartment is included in your whole-home stay. Its own exterior entrance, queen bedroom, living room, full bath, and kitchenette give your group another comfortable retreat.</p><p className="small-copy">TV · Electric fireplace · Mini fridge · Coffee bar</p></div></div>
+      </div></section>
 
-      <section id="adventure" className="section adventure-section" aria-labelledby="adventure-title"><div className="centered-heading"><p className="eyebrow">ONE NEST. EVERY SEASON.</p><h2 id="adventure-title">Get out there.<br /><em>Then get comfortable.</em></h2><p>Make it a powder-day getaway, a trail-filled weekend,<br className="desktop-break" /> or a whole lot of nothing. There’s a season for all of it.</p></div><div className="activity-grid">{activities.map(item => <article className={`activity activity-${item.id}`} key={item.id}><ActivityScene kind={item.id} season={item.season} /><div className="activity-copy"><h3>{item.title}</h3><p>{item.text}</p><ExternalLink href={item.url}>{item.linkLabel}</ExternalLink></div></article>)}</div><p className="activity-note">Plan ahead with Bryce Resort for current conditions, tickets, lessons, rentals, and tee times.</p><div className="slow-day"><Coffee size={30} strokeWidth={1} aria-hidden="true" /><div><h3>And some days? Stay right here.</h3><p>Coffee on the deck. A game of pool downstairs. A soak in the hot tub, then movie night in your own theater. Doing less is a perfectly good plan.</p></div><span className="slow-day-tag">THE ART OF TAKING IT EASY</span></div></section>
+      <section id="photos" className="section gallery-section" aria-labelledby="photos-title"><div className="gallery-heading"><div><p className="eyebrow">A CLOSER LOOK</p><h2 id="photos-title">Every room.<br /><em>Another reason to stay.</em></h2></div><button className="button button-outline" onClick={() => setGalleryIndex(0)}>View all {photos.length} photos</button></div><div className="photo-strip">{photoButton('library','The library & music room')}{photoButton('loft','The upstairs loft')}{photoButton('deck','The deck among the trees')}</div></section>
 
-      <section id="explore" className="section explore-section" aria-labelledby="explore-title"><div className="explore-intro"><p className="eyebrow">A LITTLE FARTHER AFIELD</p><h2 id="explore-title">Make a day<br /><em>of the Valley.</em></h2><p>Good food, small-town discoveries, and a few worthwhile detours. Here are some ideas for your time in the Shenandoah Valley.</p><div className="host-tip"><span>MAKE ROOM FOR A SLOW DAY</span><p>Start with coffee at the Nest, wander by Lake Laura, and leave the evening open for a movie together.</p><span className="host-signature">Your own pace. Every season.</span></div></div><div className="recommendations">{recommendations.map(item => <article key={item.name}><p className="eyebrow">{item.category}</p><div className="recommendation-title"><h3>{item.name}</h3><span>{item.location}</span></div><p>{item.text}</p><ExternalLink href={item.url}>{item.label}</ExternalLink></article>)}</div></section>
+      <section id="explore" className="area-section" aria-labelledby="area-title"><div className="section"><div className="area-heading"><div><p className="eyebrow">YOUR SHENANDOAH ADDRESS</p><h2 id="area-title">The mountain is calling.<br /><em>The Nest is waiting.</em></h2></div><p>A home in the Bryce Resort area of Basye, Virginia. Head out for a day on the slopes, trails, or fairways. Come home to your own kind of evening.</p></div><div className="activity-grid">{activities.map(item => <article key={item.id}><p className="eyebrow">{item.season}</p><h3>{item.title}</h3><p>{item.text}</p><ExternalLink href={item.url}>{item.linkLabel}</ExternalLink></article>)}</div><p className="small-copy resort-note">Resort activities, tickets, rentals, and tee times are separate. Check Bryce Resort for current conditions and availability.</p>
+        <div id="lake-laura" className="lake-story">{photoButton('lake','Lake Laura')}<div><Waves size={26} aria-hidden="true" /><p className="eyebrow">LAKE DAYS & WOODED WALKS</p><h3>A different<br />kind of blue.</h3><p>Take the approximately 2.5-mile Lake Laura loop for water views and time in the trees. Swimming, beach access, and paddle rentals are seasonal resort offerings with separate fees and access rules.</p><ExternalLink href={links.lakeLaura}>Explore Lake Laura</ExternalLink></div></div>
+        <details className="nearby-details"><summary>More to explore in the Valley<ChevronDown size={19} aria-hidden="true" /></summary><div className="recommendations">{recommendations.map(item => <article key={item.name}><p className="eyebrow">{item.category}</p><h3>{item.name}</h3><p>{item.text}</p><ExternalLink href={item.url}>{item.label}</ExternalLink></article>)}</div></details>
+      </div></section>
 
-      <section className="section host-section" aria-labelledby="host-title"><MountainMark /><div><p className="eyebrow">FROM OUR FAMILY TO YOURS</p><h2 id="host-title">A place we love.<br /><em>A place to make memories.</em></h2><p>Hosted by Cindy, with co-host Abbie, The Nordic Nest is a family’s happy place in the Shenandoah mountains. With four sons and eight grandchildren, Cindy’s family knows the joy of bringing everyone together — for skiing, biking, boating, golf, hiking, and time to simply be.</p><p className="host-signoff">We hope you feel right at home.</p></div></section>
+      <section className="section host-section" aria-labelledby="host-title"><div className="host-symbol"><NestMark /><span>MAKE YOURSELF<br />AT HOME.</span></div><div><p className="eyebrow">A FAMILY HOME, SHARED WITH YOU</p><h2 id="host-title">Our happy place.<br /><em>Your next gathering.</em></h2><p>Hosted by Cindy, with co-host Abbie, The Nordic Nest is a family’s happy place in the Shenandoah mountains. With four sons and eight grandchildren, Cindy’s family knows a thing or two about bringing everyone together.</p><p>They love the year-round adventures here: skiing, biking, boating, golf, hiking, and the moments in between. Now, they’re opening the door to your family’s memories, too.</p><span className="host-signoff">Welcome to the Nest.</span></div></section>
 
-      <section className="section faq-section" aria-labelledby="faq-title"><div><p className="eyebrow">BEFORE YOU PACK</p><h2 id="faq-title">A few good<br /><em>things to know.</em></h2></div><div className="faq-list">{faqs.map(item => <details key={item.question}><summary>{item.question}<ChevronDown size={18} aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div></section>
+      <section className="section faq-section" aria-labelledby="faq-title"><div><p className="eyebrow">THE PRACTICAL DETAILS</p><h2 id="faq-title">Before you<br /><em>make yourself at home.</em></h2></div><div className="faq-list">{faqs.map(item => <details key={item.question}><summary>{item.question}<ChevronDown size={19} aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div></section>
 
-      <section className="booking-section" aria-labelledby="booking-title"><p className="eyebrow">FRESH AIR IS CALLING</p><h2 id="booking-title">See you at <em>the Nest.</em></h2><p>Bring your people. Leave a little room for adventure.</p><BookingLink placement="closing" className="button-light" /><p className="booking-note">View dates, pricing, and all the details on Airbnb.</p></section>
+      <section className="booking-section" aria-labelledby="booking-title"><div className="booking-copy"><p className="eyebrow">BRING EVERYONE YOU CALL YOUR PEOPLE</p><h2 id="booking-title">There’s room<br /><em>for you here.</em></h2><p>14 guests. Four bedrooms. One mountain home.</p><BookingLink placement="closing" /><p className="small-copy">Live availability, pricing, and reservations on Airbnb.</p></div><PropertyImage id="exterior" sizes="(max-width: 760px) 100vw, 45vw" /></section>
     </main>
-    <div className="analytics-footer"><AnalyticsPrivacy /></div>
-
-    <footer className="site-footer"><a href="#top" className="brand"><MountainMark /><span><span className="brand-name">NORDIC NEST</span>{' '}<span className="brand-subtitle">AT BRYCE</span></span></a><p>Basye, Virginia<br /><span>Good days start here.</span></p><div><p>© {new Date().getFullYear()} The Nordic Nest</p><p className="footer-disclaimer">An independently hosted vacation home.<br />Resort activities are operated separately by Bryce Resort.</p></div></footer>
+    <footer className="site-footer"><div className="footer-top"><Brand /><div><p>Basye, Virginia · Shenandoah Valley</p><p className="small-copy">An independently hosted home. Resort activities are operated separately by Bryce Resort.</p></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} The Nordic Nest</span><Soundtrack /><AnalyticsPrivacy /></div></footer>
     <div className="mobile-booking"><div><strong>The Nordic Nest</strong><span>14 guests · 4 bedrooms</span></div><div id="mobile-sound-slot" /><BookingLink placement="mobile">Check availability</BookingLink></div>
-    {galleryIndex !== null && photos.length > 0 && <Gallery initialIndex={galleryIndex} onClose={() => setGalleryIndex(null)} />}
-  </WhimsyFrame>;
+    {galleryIndex !== null && <Gallery initialIndex={galleryIndex} onClose={() => setGalleryIndex(null)} />}
+  </div>;
 }
