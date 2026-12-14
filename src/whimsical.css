@@ -200,3 +200,10 @@
   .whimsical-site .parallax-layer { transform: none !important; }
   .whimsical-site *, .whimsical-site *::before, .whimsical-site *::after { animation: none !important; transition: none !important; }
 }
+
+/* Keep the longer Nordic Nest wordmark within narrow phone headers. */
+@media (max-width: 374px) {
+  .whimsical-site .site-header { gap: 8px; padding-inline: 14px; }
+  .whimsical-site .site-header .brand-name { font-size: 1.15rem; }
+  .whimsical-site .site-header .brand > svg { width: 34px; }
+}
